@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Library Information System
+A full-stack Library Information System built with Next.js 16, React 19, TypeScript, and SQLite. Users can browse and search a book catalog, view book details, and manage their profile.
+Features
 
-## Getting Started
+Book Catalog: Browse a collection of 10 books with search functionality
+Search: Filter books by title, author, description, or tags (debounced input)
+Book Details: View complete information for each book
+User Profile: Edit and persist profile data (name, email, favorite genres)
+Validation: Client-side and server-side form validation
 
-First, run the development server:
+How to Run Locally
+Prerequisites
 
-```bash
+Node.js 18+
+npm
+
+Installation
+# Clone the repository
+git clone <repo-url>
+cd full-stack-task
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+npm run build
+npm start
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Database
+SQLite database (library.db) is auto-created on first API call. No manual setup required.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+Architecture & Tech Choices
+Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Framework: Next.js 16 (App Router)
+Frontend: React 19, TypeScript
+Styling: Tailwind CSS 4
+Database: SQLite (better-sqlite3)
+Backend: Next.js API Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Why These Technologies?
 
-## Deploy on Vercel
+Next.js 16 (App Router): Modern React patterns, server components, built-in API routes - keeps everything in one project
+SQLite: Zero-config, file-based database. Perfect for small apps - no external DB server needed
+TypeScript: Type safety across frontend and backend, better IDE support
+Tailwind CSS: Rapid styling without writing custom CSS files
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Future Improvements
+High Priority
+
+ Add Tests: Unit tests for API routes, integration tests for search, E2E tests with Playwright/Cypress
+ Authentication: Implement user auth with NextAuth.js or similar
+ Error Boundaries: Better error handling with React error boundaries
+ Loading States: Skeleton loaders for improved UX
+
+Medium Priority
+
+ Book CRUD: Move books to the database, add create/update/delete functionality
+ Full-Text Search: Implement SQLite FTS5 for better search performance
+ Pagination: Add pagination for large book catalogs
+ Form UX: Confirmation dialogs, better validation feedback, unsaved changes warning
